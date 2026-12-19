@@ -94,7 +94,7 @@ String text = context.get("com.example", number);
 
 ---
 
-**This project is licensed under [LGPL-3.0][lgpl3].**  
+**This project is licensed under [AGPL-3.0-or-later][agpl].**  
 **&copy; 2024 Deftu**
 
-[lgpl3]: https://www.gnu.org/licenses/lgpl-3.0.en.html
+[agpl]: LICENSE.md
