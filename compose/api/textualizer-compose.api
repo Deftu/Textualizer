@@ -1,0 +1,23 @@
+public final class dev/deftu/textualizer/compose/CurrentLocalizationKt {
+	public static final fun currentLocalization (Landroidx/compose/runtime/Composer;I)Ldev/deftu/textualizer/Localization;
+}
+
+public final class dev/deftu/textualizer/compose/LocalizedKt {
+	public static final fun localized (Ljava/lang/String;Landroidx/compose/runtime/Composer;I)Ljava/lang/String;
+	public static final fun localized (Ljava/lang/String;Lkotlin/Pair;Landroidx/compose/runtime/Composer;I)Ljava/lang/String;
+	public static final fun localized (Ljava/lang/String;Lkotlin/Pair;Lkotlin/Pair;Landroidx/compose/runtime/Composer;I)Ljava/lang/String;
+	public static final fun localized (Ljava/lang/String;[Lkotlin/Pair;Landroidx/compose/runtime/Composer;I)Ljava/lang/String;
+	public static final fun localizedPlural (Ljava/lang/String;ILandroidx/compose/runtime/Composer;I)Ljava/lang/String;
+	public static final fun localizedPlural (Ljava/lang/String;I[Lkotlin/Pair;Landroidx/compose/runtime/Composer;I)Ljava/lang/String;
+	public static final fun localizedPlural (Ljava/lang/String;JLandroidx/compose/runtime/Composer;I)Ljava/lang/String;
+	public static final fun localizedPlural (Ljava/lang/String;J[Lkotlin/Pair;Landroidx/compose/runtime/Composer;I)Ljava/lang/String;
+	public static final fun localizedText (Ljava/lang/String;[Lkotlin/Pair;Ldev/deftu/textile/StyleMapping;Landroidx/compose/runtime/Composer;II)Landroidx/compose/ui/text/AnnotatedString;
+	public static final fun localizedVariant (Ljava/lang/String;Ljava/lang/String;I[Lkotlin/Pair;Landroidx/compose/runtime/Composer;I)Ljava/lang/String;
+	public static final fun localizedVariant (Ljava/lang/String;Ljava/lang/String;J[Lkotlin/Pair;Landroidx/compose/runtime/Composer;I)Ljava/lang/String;
+	public static final fun localizedVariant (Ljava/lang/String;Ljava/lang/String;[Lkotlin/Pair;Landroidx/compose/runtime/Composer;I)Ljava/lang/String;
+}
+
+public final class dev/deftu/textualizer/compose/ProvideLocalizationKt {
+	public static final fun ProvideLocalization (Ldev/deftu/textualizer/Localization;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;I)V
+}
+

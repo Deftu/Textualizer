@@ -12,3 +12,7 @@ plugins {
 }
 
 rootProject.name = "textualizer"
+
+include(":textualizer-compose")
+// Kotlin names the artifact of every target after the project.
+project(":textualizer-compose").projectDir = file("compose")
