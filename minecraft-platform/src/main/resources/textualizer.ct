@@ -1,0 +1,8 @@
+classTweaker v1 official
+
+#? if <1.20 {
+#accessible field net/minecraft/server/level/ServerPlayer language Ljava/lang/String;
+#?}
+#? if 1.20.1 && fabric {
+#inject-interface net/minecraft/server/level/ServerPlayer dev/deftu/textualizer/minecraft/platform/PlayerLanguage
+#?}
