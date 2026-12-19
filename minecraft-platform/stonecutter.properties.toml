@@ -1,7 +1,7 @@
 mod.id = "textualizer"
 mod.name = "Textualizer"
 mod.group = "dev.deftu"
-mod.version = "0.5.0"
+mod.version = "1.0.0-rc.1"
 mod.description = "Translations for mods, with plurals, named values and player languages."
 
 deps.textile = "1.0.0-rc.1"
