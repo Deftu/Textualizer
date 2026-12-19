@@ -1,4 +1,12 @@
-## Eclipse ##
+# idea
+out
+classes
+*.ipr
+*.iws
+*.iml
+.idea
+
+# eclipse
 eclipse
 bin
 *.launch
@@ -7,28 +15,24 @@ bin
 .classpath
 .project
 
-## IntelliJ IDEA ##
-out
-classes
-*.ipr
-*.iws
-*.iml
-/.idea/*
-!/.idea/gradle.xml
-
-## Netbeans ##
+# netbeans
 .nb-gradle
 .nb-gradle-properties
 
-## VSCode ##
-.vscode
-
-## Gradle ##
+# gradle
 build
 .gradle
 
-## Other ##
+# kotlin
 .kotlin
-run
+kotlin-js-store
+
+# other
+**/run
+# Minecraft's logger writes here when the module's tests run.
+**/logs
 .DS_Store
 Thumbs.db
+
+# stonecutter
+/minecraft-platform/versions/

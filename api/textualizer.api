@@ -1,0 +1,39 @@
+public abstract interface class dev/deftu/textualizer/Language {
+	public abstract fun getCode ()Ljava/lang/String;
+	public abstract fun getFallback ()Ldev/deftu/textualizer/Language;
+	public abstract fun getNativeName ()Ljava/lang/String;
+	public abstract fun getRegion ()Ljava/lang/String;
+	public abstract fun isRightToLeft ()Z
+}
+
+public abstract interface class dev/deftu/textualizer/Localization {
+	public abstract fun refresh ()V
+	public abstract fun with (Ldev/deftu/textualizer/Language;)Ldev/deftu/textualizer/LocalizationContext;
+}
+
+public abstract interface class dev/deftu/textualizer/LocalizationContext {
+	public abstract fun get (Ljava/lang/String;Ljava/util/List;)Ljava/lang/String;
+	public abstract fun get (Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+	public abstract fun isTranslated (Ljava/lang/String;)Z
+}
+
+public final class dev/deftu/textualizer/text/LocalizedMutableTextHolder : dev/deftu/textile/ValueBackedMutableTextHolder {
+	public fun <init> (Ldev/deftu/textualizer/LocalizationContext;Ljava/lang/String;[Ljava/lang/Object;)V
+	public synthetic fun copy ()Ldev/deftu/textile/TextHolder;
+	public fun copy ()Ldev/deftu/textualizer/text/LocalizedMutableTextHolder;
+	public final fun getContext ()Ldev/deftu/textualizer/LocalizationContext;
+	public final fun getKey ()Ljava/lang/String;
+	public final fun getReplacements ()[Ljava/lang/Object;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/deftu/textualizer/text/LocalizedTextHolder : dev/deftu/textile/ValueBackedTextHolder {
+	public fun <init> (Ldev/deftu/textualizer/LocalizationContext;Ljava/lang/String;[Ljava/lang/Object;)V
+	public synthetic fun copy ()Ldev/deftu/textile/TextHolder;
+	public fun copy ()Ldev/deftu/textualizer/text/LocalizedTextHolder;
+	public final fun getContext ()Ldev/deftu/textualizer/LocalizationContext;
+	public final fun getKey ()Ljava/lang/String;
+	public final fun getReplacements ()[Ljava/lang/Object;
+	public fun toString ()Ljava/lang/String;
+}
+
