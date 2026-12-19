@@ -1,39 +1,188 @@
-public abstract interface class dev/deftu/textualizer/Language {
-	public abstract fun getCode ()Ljava/lang/String;
-	public abstract fun getFallback ()Ldev/deftu/textualizer/Language;
-	public abstract fun getNativeName ()Ljava/lang/String;
-	public abstract fun getRegion ()Ljava/lang/String;
-	public abstract fun isRightToLeft ()Z
+public final class dev/deftu/textualizer/ClasspathTranslationSource : dev/deftu/textualizer/TranslationSource {
+	public fun <init> (Ljava/lang/String;Ldev/deftu/textualizer/Language;Ljava/lang/ClassLoader;)V
+	public fun load ()Ljava/util/Map;
+	public fun load (Ldev/deftu/textualizer/EarlierTranslations;)Ljava/util/Map;
 }
 
-public abstract interface class dev/deftu/textualizer/Localization {
-	public abstract fun refresh ()V
-	public abstract fun with (Ldev/deftu/textualizer/Language;)Ldev/deftu/textualizer/LocalizationContext;
+public final class dev/deftu/textualizer/DirectoryTranslationSource : dev/deftu/textualizer/TranslationSource {
+	public fun <init> (Ljava/nio/file/Path;)V
+	public fun load ()Ljava/util/Map;
+	public fun load (Ldev/deftu/textualizer/EarlierTranslations;)Ljava/util/Map;
 }
 
-public abstract interface class dev/deftu/textualizer/LocalizationContext {
-	public abstract fun get (Ljava/lang/String;Ljava/util/List;)Ljava/lang/String;
-	public abstract fun get (Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
-	public abstract fun isTranslated (Ljava/lang/String;)Z
+public final class dev/deftu/textualizer/EarlierTranslations {
+	public final fun accepts (Ljava/lang/String;Ljava/lang/String;)Z
+	public final fun getDefaultLanguage ()Ldev/deftu/textualizer/Language;
+	public final fun getLanguages ()Ljava/util/Set;
 }
 
-public final class dev/deftu/textualizer/text/LocalizedMutableTextHolder : dev/deftu/textile/ValueBackedMutableTextHolder {
-	public fun <init> (Ldev/deftu/textualizer/LocalizationContext;Ljava/lang/String;[Ljava/lang/Object;)V
-	public synthetic fun copy ()Ldev/deftu/textile/TextHolder;
-	public fun copy ()Ldev/deftu/textualizer/text/LocalizedMutableTextHolder;
-	public final fun getContext ()Ldev/deftu/textualizer/LocalizationContext;
-	public final fun getKey ()Ljava/lang/String;
-	public final fun getReplacements ()[Ljava/lang/Object;
+public final class dev/deftu/textualizer/Language {
+	public fun <init> (Ljava/lang/String;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBase ()Ljava/lang/String;
+	public final fun getCode ()Ljava/lang/String;
+	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class dev/deftu/textualizer/text/LocalizedTextHolder : dev/deftu/textile/ValueBackedTextHolder {
-	public fun <init> (Ldev/deftu/textualizer/LocalizationContext;Ljava/lang/String;[Ljava/lang/Object;)V
-	public synthetic fun copy ()Ldev/deftu/textile/TextHolder;
-	public fun copy ()Ldev/deftu/textualizer/text/LocalizedTextHolder;
-	public final fun getContext ()Ldev/deftu/textualizer/LocalizationContext;
-	public final fun getKey ()Ljava/lang/String;
-	public final fun getReplacements ()[Ljava/lang/Object;
+public final class dev/deftu/textualizer/LanguageFile {
+	public static final field INSTANCE Ldev/deftu/textualizer/LanguageFile;
+	public static final fun parse (Ljava/lang/String;Ljava/lang/String;)Ljava/util/Map;
+}
+
+public final class dev/deftu/textualizer/LanguageFileException : java/lang/IllegalArgumentException {
+	public fun <init> (Ljava/lang/String;Ljava/lang/Throwable;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/Throwable;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+}
+
+public final class dev/deftu/textualizer/LanguagesKt {
+	public static final fun inLanguage (Ldev/deftu/textile/Text;Ldev/deftu/textualizer/Language;)Ldev/deftu/textile/Text;
+	public static final fun inLanguage (Ldev/deftu/textile/Text;Ljava/lang/String;)Ldev/deftu/textile/Text;
+}
+
+public final class dev/deftu/textualizer/LocalesKt {
+	public static final fun toLocale (Ldev/deftu/textualizer/Language;)Ljava/util/Locale;
+}
+
+public final class dev/deftu/textualizer/Localization : dev/deftu/textualizer/Translator {
+	public static final field Companion Ldev/deftu/textualizer/Localization$Companion;
+	public final fun allLanguages (Ljava/lang/String;)Ljava/util/Map;
+	public static final fun builder (Ljava/lang/String;)Ldev/deftu/textualizer/LocalizationBuilder;
+	public final fun forLanguage (Ldev/deftu/textualizer/Language;)Ldev/deftu/textualizer/Translator;
+	public final fun forLanguage (Ljava/lang/String;)Ldev/deftu/textualizer/Translator;
+	public final fun getDefaultLanguage ()Ldev/deftu/textualizer/Language;
+	public final fun getKeys ()Ljava/util/Set;
+	public fun getLanguage ()Ldev/deftu/textualizer/Language;
+	public final fun getLanguages ()Ljava/util/Set;
+	public final fun getRevision ()Ljava/lang/Object;
+	public final fun getSelectedLanguage ()Ldev/deftu/textualizer/Language;
+	public final fun onChange (Lkotlin/jvm/functions/Function0;)Ljava/lang/AutoCloseable;
+	public final fun reload ()V
+	public fun setLanguage (Ldev/deftu/textualizer/Language;)V
+}
+
+public final class dev/deftu/textualizer/Localization$Companion {
+	public final fun builder (Ljava/lang/String;)Ldev/deftu/textualizer/LocalizationBuilder;
+	public final fun invoke (Ljava/lang/String;Lkotlin/jvm/functions/Function1;)Ldev/deftu/textualizer/Localization;
+}
+
+public final class dev/deftu/textualizer/LocalizationBuilder {
+	public final fun build ()Ldev/deftu/textualizer/Localization;
+	public final fun fallback (Ljava/lang/String;Ljava/lang/String;)Ldev/deftu/textualizer/LocalizationBuilder;
+	public final fun getDefaultLanguage ()Ldev/deftu/textualizer/Language;
+	public final fun host (Ldev/deftu/textualizer/LocalizationHost;)Ldev/deftu/textualizer/LocalizationBuilder;
+	public final fun json (Ljava/lang/String;Ljava/lang/String;)Ldev/deftu/textualizer/LocalizationBuilder;
+	public final fun source (Ldev/deftu/textualizer/TranslationSource;)Ldev/deftu/textualizer/LocalizationBuilder;
+	public final fun translations (Ljava/lang/String;Ljava/util/Map;)Ldev/deftu/textualizer/LocalizationBuilder;
+	public final fun translations (Ljava/lang/String;[Lkotlin/Pair;)Ldev/deftu/textualizer/LocalizationBuilder;
+}
+
+public abstract interface class dev/deftu/textualizer/LocalizationHost {
+	public abstract fun find (Ljava/lang/String;)Ljava/lang/String;
+	public fun findOverride (Ljava/lang/String;)Ljava/lang/String;
+	public abstract fun getLanguage ()Ldev/deftu/textualizer/Language;
+	public abstract fun onChange (Lkotlin/jvm/functions/Function0;)V
+	public fun wrap (Ldev/deftu/textualizer/LocalizedTextContent;)Ldev/deftu/textualizer/LocalizedTextContent;
+}
+
+public final class dev/deftu/textualizer/LocalizationHost$DefaultImpls {
+	public static fun findOverride (Ldev/deftu/textualizer/LocalizationHost;Ljava/lang/String;)Ljava/lang/String;
+	public static fun wrap (Ldev/deftu/textualizer/LocalizationHost;Ldev/deftu/textualizer/LocalizedTextContent;)Ldev/deftu/textualizer/LocalizedTextContent;
+}
+
+public final class dev/deftu/textualizer/LocalizedText : dev/deftu/textile/Text {
+	public fun copyNode ()Ldev/deftu/textile/MutableText;
+	public fun deepCopy ()Ldev/deftu/textile/MutableText;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun findNode (Lkotlin/jvm/functions/Function1;)Ldev/deftu/textile/Text;
+	public fun forEachNode (Lkotlin/jvm/functions/Function1;)V
+	public fun forEachRun (Lkotlin/jvm/functions/Function1;)V
+	public synthetic fun getContent ()Ldev/deftu/textile/TextContent;
+	public fun getContent ()Ldev/deftu/textualizer/LocalizedTextContent;
+	public fun getSiblings ()Ljava/util/List;
+	public fun getString ()Ljava/lang/String;
+	public fun getStyle ()Ldev/deftu/textile/TextStyle;
+	public fun hashCode ()I
+	public final fun inLanguage (Ldev/deftu/textualizer/Language;)Ldev/deftu/textualizer/LocalizedText;
+	public final fun inLanguage (Ljava/lang/String;)Ldev/deftu/textualizer/LocalizedText;
+	public fun isEmpty ()Z
+	public fun isNotEmpty ()Z
+	public fun mapStyles (Ldev/deftu/textile/StyleMapping;)Ldev/deftu/textile/Text;
+	public fun mapStyles (Lkotlin/jvm/functions/Function1;)Ldev/deftu/textile/Text;
+	public fun render (Ldev/deftu/textile/render/TextRenderer;)Ljava/lang/String;
+	public fun replace (Ljava/lang/String;Ldev/deftu/textile/Text;)Ldev/deftu/textile/Text;
+	public fun replace (Lkotlin/text/Regex;Lkotlin/jvm/functions/Function1;)Ldev/deftu/textile/Text;
+	public fun runs ()Ljava/util/List;
+	public fun subText (I)Ldev/deftu/textile/MutableText;
+	public fun subText (II)Ldev/deftu/textile/MutableText;
 	public fun toString ()Ljava/lang/String;
+	public fun truncate (I)Ldev/deftu/textile/MutableText;
+	public fun truncate (ILjava/lang/String;)Ldev/deftu/textile/MutableText;
+	public fun visit (Ldev/deftu/textile/StringVisitor$Plain;)V
+	public fun visit (Ldev/deftu/textile/StringVisitor$Styled;Ldev/deftu/textile/TextStyle;)V
+	public fun withStyle (Ldev/deftu/textile/TextStyle;)Ldev/deftu/textile/MutableText;
+	public fun withStyle (Ldev/deftu/textile/TextStyleBuilder;)Ldev/deftu/textile/MutableText;
+	public fun withoutStyle ()Ldev/deftu/textile/MutableText;
+}
+
+public class dev/deftu/textualizer/LocalizedTextContent : dev/deftu/textile/TextContent {
+	public static final field Companion Ldev/deftu/textualizer/LocalizedTextContent$Companion;
+	public static final field TYPE Ldev/deftu/textile/TextContent$ContentType;
+	protected fun <init> (Ldev/deftu/textualizer/LocalizedTextContent;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getChildren ()Ljava/util/List;
+	public final fun getKey ()Ljava/lang/String;
+	public final fun getLanguage ()Ldev/deftu/textualizer/Language;
+	public fun getString ()Ljava/lang/String;
+	public fun getType ()Ldev/deftu/textile/TextContent$ContentType;
+	public final fun getValues ()Ljava/util/Map;
+	public fun hashCode ()I
+	public fun isAtomic ()Z
+	public final fun resolve ()Ldev/deftu/textile/MutableText;
+	public fun toString ()Ljava/lang/String;
+	public final fun translation ()Ldev/deftu/textualizer/ResolvedTranslation;
+	public fun visit (Ldev/deftu/textile/StringVisitor$Plain;)V
+	public fun visit (Ldev/deftu/textile/StringVisitor$Styled;Ldev/deftu/textile/TextStyle;)V
+	public fun withChildren (Ljava/util/List;)Ldev/deftu/textile/TextContent;
+}
+
+public final class dev/deftu/textualizer/LocalizedTextContent$Companion {
+}
+
+public final class dev/deftu/textualizer/ResolvedTranslation {
+	public final fun getKey ()Ljava/lang/String;
+	public final fun getNames ()Ljava/util/List;
+	public final fun getPattern ()Ljava/lang/String;
+	public final fun rewrite (Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)Ljava/lang/String;
+}
+
+public final class dev/deftu/textualizer/SourcesKt {
+	public static final fun classpath (Ldev/deftu/textualizer/LocalizationBuilder;Ljava/lang/String;Ljava/lang/ClassLoader;)Ldev/deftu/textualizer/LocalizationBuilder;
+	public static synthetic fun classpath$default (Ldev/deftu/textualizer/LocalizationBuilder;Ljava/lang/String;Ljava/lang/ClassLoader;ILjava/lang/Object;)Ldev/deftu/textualizer/LocalizationBuilder;
+	public static final fun directory (Ldev/deftu/textualizer/LocalizationBuilder;Ljava/nio/file/Path;)Ldev/deftu/textualizer/LocalizationBuilder;
+}
+
+public abstract interface class dev/deftu/textualizer/TranslationSource {
+	public abstract fun load ()Ljava/util/Map;
+	public fun load (Ldev/deftu/textualizer/EarlierTranslations;)Ljava/util/Map;
+}
+
+public final class dev/deftu/textualizer/TranslationSource$DefaultImpls {
+	public static fun load (Ldev/deftu/textualizer/TranslationSource;Ldev/deftu/textualizer/EarlierTranslations;)Ljava/util/Map;
+}
+
+public abstract class dev/deftu/textualizer/Translator {
+	public abstract fun getLanguage ()Ldev/deftu/textualizer/Language;
+	public final fun has (Ljava/lang/String;)Z
+	public final fun plural (Ljava/lang/String;I[Lkotlin/Pair;)Ldev/deftu/textualizer/LocalizedText;
+	public final fun plural (Ljava/lang/String;J[Lkotlin/Pair;)Ldev/deftu/textualizer/LocalizedText;
+	public final fun string (Ljava/lang/String;)Ljava/lang/String;
+	public final fun string (Ljava/lang/String;[Lkotlin/Pair;)Ljava/lang/String;
+	public final fun text (Ljava/lang/String;)Ldev/deftu/textualizer/LocalizedText;
+	public final fun text (Ljava/lang/String;[Lkotlin/Pair;)Ldev/deftu/textualizer/LocalizedText;
+	public final fun translation (Ljava/lang/String;)Ldev/deftu/textualizer/ResolvedTranslation;
+	public final fun variant (Ljava/lang/String;Ljava/lang/String;I[Lkotlin/Pair;)Ldev/deftu/textualizer/LocalizedText;
+	public final fun variant (Ljava/lang/String;Ljava/lang/String;J[Lkotlin/Pair;)Ldev/deftu/textualizer/LocalizedText;
+	public final fun variant (Ljava/lang/String;Ljava/lang/String;[Lkotlin/Pair;)Ldev/deftu/textualizer/LocalizedText;
 }
 

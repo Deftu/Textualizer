@@ -1,15 +1,26 @@
 package dev.deftu.textualizer
 
-public interface Language<T : Language<T>> {
+/** `en-US`, `en_US` and `en_us` are the same language. */
+public class Language(code: String) {
+    /** Lowercase, with underscores, as in Minecraft's file names. */
+    public val code: String = code.replace('-', '_').lowercase()
 
-    public val fallback: T?
+    /** The code without a region: `en` for `en_us`. */
+    public val base: String = this.code.substringBefore('_')
 
-    public val code: String
+    init {
+        require(this.code.isNotBlank()) { "A language code must not be blank" }
+    }
 
-    public val region: String
+    override fun equals(other: Any?): Boolean {
+        return this === other || other is Language && code == other.code
+    }
 
-    public val isRightToLeft: Boolean
+    override fun hashCode(): Int {
+        return code.hashCode()
+    }
 
-    public val nativeName: String
-
+    override fun toString(): String {
+        return code
+    }
 }
