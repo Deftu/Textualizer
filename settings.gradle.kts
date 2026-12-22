@@ -14,7 +14,7 @@ plugins {
 rootProject.name = "textualizer"
 
 // Kotlin names the artifact of every target after the project.
-for (module in listOf("compose", "format")) {
+for (module in listOf("compose", "download", "format")) {
     include(":textualizer-$module")
     project(":textualizer-$module").projectDir = file(module)
 }
