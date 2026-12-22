@@ -2,7 +2,9 @@
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [1.0.0-rc.1] - 2026-12-20
+## [Unreleased]
+
+## [1.0.0-rc.1] - 2026-12-23
 
 ### Added
 
@@ -29,7 +31,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Changed
 
 - Textualizer is now licensed under AGPL-3.0-or-later instead of LGPL-3.0-or-later.
-- Textualizer now needs [Textile](https://modrinth.com/mod/textile-lib).
+- Textualizer now needs [Textile](https://modrinth.com/mod/textile-library).
 - The mod's artifacts are now named `textualizer-minecraft-platform-<version>-<loader>`, such as `textualizer-minecraft-platform-1.21.1-fabric`.
 - Language files are read from `assets/<mod ID>/lang/en_us.json`, where Minecraft keeps them, instead of `languages/en_US.json`.
 - Each mod creates its own `MCLocalization("examplemod")`, which replaces the shared `MCLocalization.current()`.

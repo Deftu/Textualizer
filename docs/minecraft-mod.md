@@ -16,6 +16,8 @@ The Textualizer mod follows the language selected in the game and adds your tran
 | 1.20.1 | Fabric, Forge | `1.20.1-fabric`, `1.20.1-forge` |
 | 1.8.9 | Ornithe | `1.8.9-ornithe` |
 
+On NeoForge, use 1.21.1 instead of 1.21, and 26.1.2 instead of 26.1 or 26.1.1.
+
 ## Setup
 
 ```kts
@@ -30,7 +32,7 @@ dependencies {
 
 Use `implementation` instead of `modImplementation` on NeoForge, and on Fabric for 26.1 and newer.
 
-Players also need [Textile](https://modrinth.com/mod/textile-lib) and Kotlin. Kotlin comes from Fabric Language Kotlin
+Players also need [Textile](https://modrinth.com/mod/textile-library) and Kotlin. Kotlin comes from Fabric Language Kotlin
 on Fabric and Ornithe, and from Kotlin for Forge on NeoForge and Forge.
 
 To require Textualizer on Fabric or Ornithe, add its mod ID to `fabric.mod.json`:
