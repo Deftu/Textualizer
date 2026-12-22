@@ -1,0 +1,10 @@
+{
+    "list.and.two": "{first} тата {second}",
+    "list.and.start": "{first}, {second}",
+    "list.and.middle": "{first}, {second}",
+    "list.and.end": "{first} тата {second}",
+    "list.or.two": "{first} е {second}",
+    "list.or.start": "{first}, {second}",
+    "list.or.middle": "{first}, {second}",
+    "list.or.end": "{first} е {second}"
+}

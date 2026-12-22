@@ -1,0 +1,44 @@
+public final class dev/deftu/textualizer/format/JavaTimesKt {
+	public static final fun duration (Ldev/deftu/textualizer/Translator;Ljava/time/Duration;)Ljava/lang/String;
+	public static final fun duration (Ldev/deftu/textualizer/Translator;Ljava/time/Duration;Ldev/deftu/textualizer/format/TimeStyle;)Ljava/lang/String;
+	public static synthetic fun duration$default (Ldev/deftu/textualizer/Translator;Ljava/time/Duration;Ldev/deftu/textualizer/format/TimeStyle;ILjava/lang/Object;)Ljava/lang/String;
+	public static final fun relativeTime (Ldev/deftu/textualizer/Translator;Ljava/time/Duration;)Ljava/lang/String;
+	public static final fun relativeTime (Ldev/deftu/textualizer/Translator;Ljava/time/Duration;Ldev/deftu/textualizer/format/TimeStyle;)Ljava/lang/String;
+	public static synthetic fun relativeTime$default (Ldev/deftu/textualizer/Translator;Ljava/time/Duration;Ldev/deftu/textualizer/format/TimeStyle;ILjava/lang/Object;)Ljava/lang/String;
+}
+
+public final class dev/deftu/textualizer/format/ListType : java/lang/Enum {
+	public static final field AND Ldev/deftu/textualizer/format/ListType;
+	public static final field OR Ldev/deftu/textualizer/format/ListType;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/deftu/textualizer/format/ListType;
+	public static fun values ()[Ldev/deftu/textualizer/format/ListType;
+}
+
+public final class dev/deftu/textualizer/format/ListsKt {
+	public static final fun list (Ldev/deftu/textualizer/Translator;Ljava/util/List;)Ljava/lang/String;
+	public static final fun list (Ldev/deftu/textualizer/Translator;Ljava/util/List;Ldev/deftu/textualizer/format/ListType;)Ljava/lang/String;
+	public static synthetic fun list$default (Ldev/deftu/textualizer/Translator;Ljava/util/List;Ldev/deftu/textualizer/format/ListType;ILjava/lang/Object;)Ljava/lang/String;
+	public static final fun textList (Ldev/deftu/textualizer/Translator;Ljava/util/List;)Ldev/deftu/textile/Text;
+	public static final fun textList (Ldev/deftu/textualizer/Translator;Ljava/util/List;Ldev/deftu/textualizer/format/ListType;)Ldev/deftu/textile/Text;
+	public static synthetic fun textList$default (Ldev/deftu/textualizer/Translator;Ljava/util/List;Ldev/deftu/textualizer/format/ListType;ILjava/lang/Object;)Ldev/deftu/textile/Text;
+}
+
+public final class dev/deftu/textualizer/format/TimeStyle : java/lang/Enum {
+	public static final field LONG Ldev/deftu/textualizer/format/TimeStyle;
+	public static final field SHORT Ldev/deftu/textualizer/format/TimeStyle;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/deftu/textualizer/format/TimeStyle;
+	public static fun values ()[Ldev/deftu/textualizer/format/TimeStyle;
+}
+
+public final class dev/deftu/textualizer/format/TimesKt {
+	public static final fun duration-8Mi8wO0 (Ldev/deftu/textualizer/Translator;JLdev/deftu/textualizer/format/TimeStyle;)Ljava/lang/String;
+	public static synthetic fun duration-8Mi8wO0$default (Ldev/deftu/textualizer/Translator;JLdev/deftu/textualizer/format/TimeStyle;ILjava/lang/Object;)Ljava/lang/String;
+	public static final fun relativeDay (Ldev/deftu/textualizer/Translator;I)Ljava/lang/String;
+	public static final fun relativeDay (Ldev/deftu/textualizer/Translator;ILdev/deftu/textualizer/format/TimeStyle;)Ljava/lang/String;
+	public static synthetic fun relativeDay$default (Ldev/deftu/textualizer/Translator;ILdev/deftu/textualizer/format/TimeStyle;ILjava/lang/Object;)Ljava/lang/String;
+	public static final fun relativeTime-8Mi8wO0 (Ldev/deftu/textualizer/Translator;JLdev/deftu/textualizer/format/TimeStyle;)Ljava/lang/String;
+	public static synthetic fun relativeTime-8Mi8wO0$default (Ldev/deftu/textualizer/Translator;JLdev/deftu/textualizer/format/TimeStyle;ILjava/lang/Object;)Ljava/lang/String;
+}
+
