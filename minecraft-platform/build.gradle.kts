@@ -18,6 +18,8 @@ polyfrost {
         mavenDependencies = true
         mavenArtifactId = "textualizer-minecraft-platform-{mc}-{loaderId}"
         mavenRepositories("releases", "snapshots")
+        modrinth { requires("textile-library") }
+        curseforge { requires("textile") }
     }
 }
 

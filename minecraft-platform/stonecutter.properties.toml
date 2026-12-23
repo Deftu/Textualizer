@@ -4,6 +4,9 @@ mod.group = "dev.deftu"
 mod.version = "1.0.0-rc.1"
 mod.description = "Translations for mods, with plurals, named values and player languages."
 
+publish.modrinth = "UhitUcEo"
+publish.curseforge = "1224882"
+
 deps.textile = "1.0.0-rc.1"
 
 ["1.21.1"]
