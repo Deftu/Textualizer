@@ -28,7 +28,11 @@ internal object LoadedTranslations {
 
     @JvmStatic
     fun find(key: String): String? {
-        return if (isReadingGame.get()) null else translations()[key]
+        return if (isReadingGame.get()) null else translations()[key]?.vanilla
+    }
+
+    fun pattern(key: String): String? {
+        return translations()[key]?.pattern
     }
 
     fun findInGame(key: String): String? {
@@ -45,17 +49,19 @@ internal object LoadedTranslations {
         }
     }
 
-    private fun translations(): Map<String, String> {
+    private fun translations(): Map<String, Loaded> {
         val current = revision.get()
         val cached = snapshot
         if (cached.revision == current) {
             return cached.translations
         }
 
-        val merged = HashMap<String, String>()
+        val merged = HashMap<String, Loaded>()
         for (localization in localizations) {
             for (key in localization.keys) {
-                localization.translation(key)?.let { translation -> merged[key] = VanillaFormat.write(translation) }
+                localization.translation(key)?.let { translation ->
+                    merged[key] = Loaded(VanillaFormat.write(translation), translation.pattern)
+                }
             }
         }
 
@@ -63,5 +69,7 @@ internal object LoadedTranslations {
         return merged
     }
 
-    private class Snapshot(val revision: Int, val translations: Map<String, String>)
+    private class Snapshot(val revision: Int, val translations: Map<String, Loaded>)
+
+    private class Loaded(val vanilla: String, val pattern: String)
 }
