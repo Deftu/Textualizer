@@ -30,4 +30,16 @@ public object MCLocalization {
     public fun create(modId: String): Localization {
         return invoke(modId)
     }
+
+    /**
+     * The text of [key] as it is in the language file of the mod that loaded it here, with its values as `{name}`.
+     * Minecraft itself has it with `%1$s` and `%%`.
+     *
+     * If a resource pack replaces the text, it is the one of the pack. If two mods have the same key, the one that
+     * created its localization last wins, as it does in the game. `null` if no mod has it, also for Minecraft's own keys.
+     */
+    @JvmStatic
+    public fun pattern(key: String): String? {
+        return LoadedTranslations.pattern(key)
+    }
 }

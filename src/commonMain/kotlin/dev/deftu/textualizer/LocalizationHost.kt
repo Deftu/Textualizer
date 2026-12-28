@@ -16,6 +16,11 @@ public interface LocalizationHost {
         return find(key)
     }
 
+    /** What the host makes of a [text] when it loads the same language files. The result does not count as its own either. */
+    public fun load(text: String): String {
+        return text
+    }
+
     /** Calls [listener] after [language] or any translation has changed. */
     public fun onChange(listener: () -> Unit)
 

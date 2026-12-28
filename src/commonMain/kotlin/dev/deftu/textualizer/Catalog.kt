@@ -41,7 +41,7 @@ internal class Catalog(
         languages.add(language)
         languages.addAll(declaredFallbacks(language))
         closest(language)?.let(languages::add)
-        languages.remove(defaultLanguage)
+        if (language != defaultLanguage) languages.remove(defaultLanguage)
         languages.add(defaultLanguage)
         return languages.mapNotNull(translations::get)
     }

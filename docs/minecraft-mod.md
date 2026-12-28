@@ -79,6 +79,8 @@ Your files use `{name}`, and Minecraft's use `%s`. Textualizer converts between 
 - `I18n` and `Component.translatable` fill your values in the order they first appear in your default language.
 - In the game's own texts, the values are called `{1}`, `{2}` and so on: `lang.string("book.pageIndicator", "1" to 2, "2" to 9)`.
 - A resource pack that replaces your texts uses `{name}` too.
+- `MCLocalization.pattern("othermod.welcome")` returns the text of any mod that uses Textualizer as its file has it. Use it
+  instead of `I18n` if you fill in the values yourself.
 
 To let players override translations with files on disk, add a folder. Resource packs still win over it:
 

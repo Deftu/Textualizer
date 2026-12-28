@@ -28,6 +28,10 @@ internal object VanillaHost : LocalizationHost {
         return LoadedTranslations.findInGame(key)
     }
 
+    override fun load(text: String): String {
+        return VanillaFormat.load(text)
+    }
+
     override fun onChange(listener: () -> Unit) {
         listeners.add(listener)
     }

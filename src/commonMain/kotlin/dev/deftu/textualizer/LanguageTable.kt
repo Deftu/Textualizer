@@ -81,7 +81,7 @@ internal class LanguageTable(
             // The host may have loaded one of the sources itself. It then knows neither the sources that
             // replace it nor the closer languages of the chain.
             val value = host.findOverride(key) ?: continue
-            if (chain.none { translations -> translations.isFromSource(key, value) }) {
+            if (chain.none { translations -> translations.isFromSource(key, value, host) }) {
                 found[key] = Template.parse(value)
             }
         }
