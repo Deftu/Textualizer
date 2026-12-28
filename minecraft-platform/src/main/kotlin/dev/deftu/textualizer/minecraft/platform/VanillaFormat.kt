@@ -4,7 +4,13 @@ import dev.deftu.textualizer.ResolvedTranslation
 
 /** Converts between the `{name}` of language files and the `%s` that Minecraft fills in. */
 internal object VanillaFormat {
+    private val NUMBER = "%(\\d+\\$)?[\\d.]*[df]".toRegex()
     private val PLACEHOLDER = "%(?:(\\d+)\\$)?([A-Za-z%])".toRegex()
+
+    /** Minecraft turns `%d` and `%f` into `%s` in every language file, also where they only start a word, as in `%date%`. */
+    fun load(text: String): String {
+        return NUMBER.replace(text, "%$1s")
+    }
 
     /** Minecraft's values have no names, so they become `{1}`, `{2}` and so on. */
     fun read(text: String): String {

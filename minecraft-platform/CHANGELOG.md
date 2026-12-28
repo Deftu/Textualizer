@@ -11,6 +11,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Fixed
 
 - Players with English (US) no longer see the English (UK) texts of a mod that has both. The same went for any other default language with a close relative.
+- Texts such as `%date%` no longer show up as `%sate%`.
 
 ## [1.0.0-rc.1] - 2026-12-23
 

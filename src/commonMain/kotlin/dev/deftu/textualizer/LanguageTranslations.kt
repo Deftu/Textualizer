@@ -12,8 +12,12 @@ internal class LanguageTranslations(
         return (replaced[key]?.first()?.let(Template::parse) ?: templates[key])?.names
     }
 
-    /** Whether any source has [value] for [key], even if a later source replaced it. */
-    fun isFromSource(key: String, value: String): Boolean {
-        return templates[key]?.source == value || replaced[key]?.contains(value) == true
+    /** Whether [host] took [value] for [key] from any source, even if a later source replaced it. */
+    fun isFromSource(key: String, value: String, host: LocalizationHost): Boolean {
+        return isSame(templates[key]?.source, value, host) || replaced[key]?.any { text -> isSame(text, value, host) } == true
+    }
+
+    private fun isSame(text: String?, value: String, host: LocalizationHost): Boolean {
+        return text != null && (text == value || host.load(text) == value)
     }
 }

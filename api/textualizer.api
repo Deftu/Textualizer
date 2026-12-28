@@ -81,12 +81,14 @@ public abstract interface class dev/deftu/textualizer/LocalizationHost {
 	public abstract fun find (Ljava/lang/String;)Ljava/lang/String;
 	public fun findOverride (Ljava/lang/String;)Ljava/lang/String;
 	public abstract fun getLanguage ()Ldev/deftu/textualizer/Language;
+	public fun load (Ljava/lang/String;)Ljava/lang/String;
 	public abstract fun onChange (Lkotlin/jvm/functions/Function0;)V
 	public fun wrap (Ldev/deftu/textualizer/LocalizedTextContent;)Ldev/deftu/textualizer/LocalizedTextContent;
 }
 
 public final class dev/deftu/textualizer/LocalizationHost$DefaultImpls {
 	public static fun findOverride (Ldev/deftu/textualizer/LocalizationHost;Ljava/lang/String;)Ljava/lang/String;
+	public static fun load (Ldev/deftu/textualizer/LocalizationHost;Ljava/lang/String;)Ljava/lang/String;
 	public static fun wrap (Ldev/deftu/textualizer/LocalizationHost;Ldev/deftu/textualizer/LocalizedTextContent;)Ldev/deftu/textualizer/LocalizedTextContent;
 }
 
