@@ -7,16 +7,16 @@ The Textualizer mod follows the language selected in the game and adds your tran
 
 | Minecraft | Loaders | `<minecraft>-<loader>` |
 | --- | --- | --- |
-| 26.4.1 | Fabric, NeoForge | `26.4-fabric`, `26.4-neoforge` |
+| 26.4 and 26.4.1 | Fabric, NeoForge | `26.4-fabric`, `26.4-neoforge` |
 | 26.3 | Fabric, NeoForge | `26.3-fabric`, `26.3-neoforge` |
 | 26.2 | Fabric, NeoForge | `26.2-fabric`, `26.2-neoforge` |
-| 26.1 | Fabric, NeoForge | `26.1-fabric`, `26.1-neoforge` |
+| 26.1 to 26.1.2 | Fabric, NeoForge | `26.1-fabric`, `26.1-neoforge` |
 | 1.21.11 | Fabric, NeoForge | `1.21.11-fabric`, `1.21.11-neoforge` |
 | 1.21 and 1.21.1 | Fabric, NeoForge | `1.21.1-fabric`, `1.21.1-neoforge` |
 | 1.20.1 | Fabric, Forge | `1.20.1-fabric`, `1.20.1-forge` |
 | 1.8.9 | Ornithe | `1.8.9-ornithe` |
 
-On NeoForge, use 1.21.1 instead of 1.21, and 26.1.2 instead of 26.1 or 26.1.1.
+On NeoForge, use 1.21.1 instead of 1.21.
 
 ## Setup
 
